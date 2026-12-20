@@ -60,6 +60,9 @@ private fun ConnectivityDetailContent(
                 ConnectivityInfo.ConnectionType.NONE, null -> stringResource(ConnectivityR.string.module_connectivity_type_none_label)
             },
         )
+        if (info.vpnActive == true) {
+            DetailRow(label = "VPN", value = "VPN")
+        }
         CopyableDetailRow(
             label = stringResource(ConnectivityR.string.module_connectivity_detail_public_ip_label),
             value = info.publicIp ?: stringResource(ConnectivityR.string.module_connectivity_unknown_public_ip_label),

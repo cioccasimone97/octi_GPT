@@ -56,6 +56,14 @@ class ConnectivityInfoSource @Inject constructor(
             localAddressIpv6 = localIpv6,
             gatewayIp = gateway,
             dnsServers = dnsServers,
+            vpnActive = try {
+                val network = connectivityManager.activeNetwork
+                if (network == null) false else connectivityManager.getNetworkCapabilities(network)
+                    ?.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+            } catch (e: Exception) {
+                log(TAG, WARN) { "Failed to get VPN status: ${e.asLog()}" }
+                null
+            },
         )
     }
 
